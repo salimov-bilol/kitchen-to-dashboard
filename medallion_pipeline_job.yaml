@@ -1,0 +1,24 @@
+resources:
+  jobs:
+    medallion_pipeline:
+      name: medallion_pipeline
+      tasks:
+        - task_key: bronze_ingestion
+          notebook_task:
+            notebook_path: /Workspace/Users/salimovb1999@gmail.com/kitchen-to-dashboard/medallion_pipeline/bronze_ingestion
+            source: WORKSPACE
+        - task_key: silver_cleaning
+          depends_on:
+            - task_key: bronze_ingestion
+          notebook_task:
+            notebook_path: /Workspace/Users/salimovb1999@gmail.com/kitchen-to-dashboard/medallion_pipeline/silver_cleaning
+            source: WORKSPACE
+        - task_key: gold_data_product
+          depends_on:
+            - task_key: silver_cleaning
+          notebook_task:
+            notebook_path: /Workspace/Users/salimovb1999@gmail.com/kitchen-to-dashboard/medallion_pipeline/gold_data_product
+            source: WORKSPACE
+      queue:
+        enabled: true
+      performance_target: PERFORMANCE_OPTIMIZED
